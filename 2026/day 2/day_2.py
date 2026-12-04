@@ -25,18 +25,18 @@ def part_first(order = [], sequence = []):
         prev = current
     print(total)
     return
-def part_two(order, sequence):                # no [] defaults
+def part_two(order, sequence):                
     counts = {}
     for ch in sequence:
         counts[ch] = counts.get(ch, 0) + 1
     total = 0
-    prev = 0                                  # robot starts on red
-    for i in [0, 5, 4, 3, 2, 1]:              # r first, then v, b, g, y, o
-        count = counts.get(order[i], 0)       # .get: g gives 0 instead of crashing
+    prev = 0                                  
+    for i in [0, 5, 4, 3, 2, 1]:              
+        count = counts.get(order[i], 0)       
         if count == 0:
-            continue                          # skip missing colors
-        total += (i - prev - 1) % 6 + 1       # step onto this color
-        total += 6 * (count - 1)              # full laps for the rest
+            continue                          
+        total += (i - prev - 1) % 6 + 1       
+        total += 6 * (count - 1)             
         prev = i
     print(total)   
 
