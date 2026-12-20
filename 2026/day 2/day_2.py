@@ -1,4 +1,4 @@
-import collections
+
 
 listPath = list("roygbv" * 1000)
 with open("input.txt") as f:
